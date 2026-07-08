@@ -4,17 +4,52 @@ import SectionTitle from "@/components/SectionTitle";
 import TransactionCard from "@/components/TransactionCard";
 
 import { Expense } from "@/types/Expense";
-import { ScrollView, StyleSheet, Text } from "react-native";
+import { router } from "expo-router";
+import { FlatList, ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const expense: Expense = {
-    id: "1",
-    title: "Burger King",
-    amount: 250,
-    category: "food",
-    type: "expense",
-    date: "2025-07-07",
-};
+export const expenses: Expense[] = [
+    {
+        id: "1",
+        title: "Burger King",
+        amount: 250,
+        category: "food",
+        type: "expense",
+        date: "2025-07-01",
+    },
+    {
+        id: "2",
+        title: "Migros",
+        amount: 680,
+        category: "shopping",
+        type: "expense",
+        date: "2025-07-02",
+    },
+    {
+        id: "3",
+        title: "Salary",
+        amount: 15000,
+        category: "salary",
+        type: "income",
+        date: "2025-07-03",
+    },
+    {
+        id: "4",
+        title: "Taxi",
+        amount: 120,
+        category: "transport",
+        type: "expense",
+        date: "2025-07-03",
+    },
+    {
+        id: "5",
+        title: "Netflix",
+        amount: 230,
+        category: "entertainment",
+        type: "expense",
+        date: "2025-07-04",
+    },
+];
 
 export default function HomeScreen() {
     return (
@@ -38,11 +73,16 @@ export default function HomeScreen() {
                     onPress={() => console.log("See All")}
                 />
 
-                <TransactionCard expense={expense} />
+                <FlatList
+                    data={expenses}
+                    renderItem={({ item }) => <TransactionCard expense={item} />}
+                    keyExtractor={item => item.id}
+                />
+
             </ScrollView>
 
             <FloatingButton
-                onPress={() => console.log("Add")}
+                onPress={() => router.push("./home/addExpense")}
             />
         </SafeAreaView>
     );

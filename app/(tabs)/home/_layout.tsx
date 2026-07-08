@@ -13,7 +13,7 @@ export default function HomeLayout() {
             <Stack.Screen
                 name="addExpense"
                 options={{
-                    title: "Add Expense",
+                    title: "Yeni Gelir/Gider Ekle",
                 }}
             />
 

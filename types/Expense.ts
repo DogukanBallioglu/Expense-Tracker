@@ -7,7 +7,9 @@ export type Category =
     | "entertainment"
     | "other";
 
-export type TransactionType = "income" | "expense";
+export type TransactionType =
+    | "income"
+    | "expense";
 
 export interface Expense {
     id: string;
