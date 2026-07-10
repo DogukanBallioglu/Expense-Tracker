@@ -1,10 +1,11 @@
 import { Category, Expense } from "@/types/Expense";
 
 import FontAwesome from "@expo/vector-icons/FontAwesome";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 type TransactionCardProps = {
-    expense: Expense
+    expense: Expense,
+    onPress: () => void;
 };
 
 const icons: Record<
@@ -21,10 +22,11 @@ const icons: Record<
 };
 
 export default function TransactionCard({
-    expense
+    expense,
+    onPress,
 }: TransactionCardProps) {
     return (
-        <View style={styles.container}>
+        <Pressable style={styles.container} onPress={onPress}>
             <View style={styles.leftContainer}>
                 <View style={styles.iconContainer}>
                     <FontAwesome
@@ -52,7 +54,7 @@ export default function TransactionCard({
             >
                 {expense.type === "expense" ? "-" : "+"}₺{expense.amount}
             </Text>
-        </View>
+        </Pressable>
     );
 }
 

@@ -3,55 +3,15 @@ import FloatingButton from "@/components/FloatingButton";
 import SectionTitle from "@/components/SectionTitle";
 import TransactionCard from "@/components/TransactionCard";
 
-import { Expense } from "@/types/Expense";
+import { ExpenseContext } from "@/context/ExpenseContext";
 import { router } from "expo-router";
+import { useContext } from "react";
 import { FlatList, ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export const expenses: Expense[] = [
-    {
-        id: "1",
-        title: "Burger King",
-        amount: 250,
-        category: "food",
-        type: "expense",
-        date: "2025-07-01",
-    },
-    {
-        id: "2",
-        title: "Migros",
-        amount: 680,
-        category: "shopping",
-        type: "expense",
-        date: "2025-07-02",
-    },
-    {
-        id: "3",
-        title: "Salary",
-        amount: 15000,
-        category: "salary",
-        type: "income",
-        date: "2025-07-03",
-    },
-    {
-        id: "4",
-        title: "Taxi",
-        amount: 120,
-        category: "transport",
-        type: "expense",
-        date: "2025-07-03",
-    },
-    {
-        id: "5",
-        title: "Netflix",
-        amount: 230,
-        category: "entertainment",
-        type: "expense",
-        date: "2025-07-04",
-    },
-];
-
 export default function HomeScreen() {
+    const { expenses } = useContext(ExpenseContext);
+
     return (
         <SafeAreaView style={styles.container}>
             <ScrollView
@@ -75,7 +35,7 @@ export default function HomeScreen() {
 
                 <FlatList
                     data={expenses}
-                    renderItem={({ item }) => <TransactionCard expense={item} />}
+                    renderItem={({ item }) => <TransactionCard expense={item} onPress={() => router.push(`./home/${item.id}`)} />}
                     keyExtractor={item => item.id}
                 />
 

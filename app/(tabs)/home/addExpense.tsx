@@ -1,6 +1,9 @@
-import { Category, TransactionType } from "@/types/Expense";
-import { useState } from "react";
+import { ExpenseContext } from "@/context/ExpenseContext";
+import { Category, Expense, TransactionType } from "@/types/Expense";
+import { router } from "expo-router";
+import { useContext, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+
 
 export default function AddExpenseScreen() {
 
@@ -18,6 +21,8 @@ export default function AddExpenseScreen() {
         "income",
         "expense",
     ];
+
+    const { expenses, setExpenses } = useContext(ExpenseContext);
 
 
     const [title, setTitle] = useState("");
@@ -80,12 +85,19 @@ export default function AddExpenseScreen() {
             </View>
 
 
-            <Pressable style={styles.saveButton} onPress={() => console.log(
-                title,
-                price,
-                category,
-                type
-            )}>
+            <Pressable style={styles.saveButton} onPress={() => {
+                const newExpense: Expense = {
+                    id: Date.now().toString(),
+                    title,
+                    amount: parseFloat(price),
+                    category,
+                    type,
+                    date: new Date().toISOString(),
+                }
+
+                setExpenses([...expenses, newExpense]);
+                router.back();
+            }}>
                 <Text style={styles.saveButtonText}>Save</Text>
             </Pressable>
         </View>
